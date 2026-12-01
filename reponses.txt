@@ -1,0 +1,53 @@
+1. Quelle commande permet de créer une branche et de s'y placer en une seule
+fois ?
+
+git checkout -b nom_branche
+
+2. Quelles sont les 3 zones de Git, dans l'ordre du cycle d'un fichier ?
+
+Dossier du projet
+Staging
+Repository git
+
+3. Quels marqueurs Git insère-t-il dans un fichier en cas de conflit de fusion ?
+
+<<<<<<< HEAD
+version en cours
+=======
+version a merge
+>>>>>>> nom_branche
+
+4. Que fait exactement la commande git merge --abort ?
+
+git merge --abort annule la fusion en cours et remet le dossier comme avant le merge
+
+5. Quelle commande permet de retirer un fichier de la zone d'attente sans l'effacer du disque ?
+
+git restore --staged nom_fichier
+
+6. Quelle commande permet de renommer ou déplacer un fichier suivi par Git
+tout en conservant son historique ?
+
+git mv ancien_nom nouveau_nom
+
+7. À quoi sert le fichier .gitignore ? Donnez un exemple de contenu pertinent.
+
+Il sert a éviter d'envoyer des secrets ou identifiant par erreur sur github en ignorant 
+les fichiers ou dossier qui on été spécifier dans le .gitignore
+
+8. Quelle commande permet de voir les différences entre le working directory et
+la zone d'attente ? Et entre la zone d'attente et le dernier commit ?
+
+Entre working directory et zone d’attente : git diff
+Entre zone d’attente et dernier commit : git diff --staged
+
+9. Pourquoi est-il recommandé de faire des commits fréquents et de petite taille
+plutôt qu'un seul gros commit à la fin ?
+
+Les petits commits fréquents aident à la compréhension et la review des changements
+Ils aident aussi à retrouver plus facilement un problème
+
+10. Quelle commande permet de pousser une branche locale vers un dépôt
+distant pour la première fois en définissant le suivi (upstream) ?
+
+git push -u origin nom_branche
