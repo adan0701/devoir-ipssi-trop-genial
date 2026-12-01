@@ -26,6 +26,11 @@
 
             <p class="total">Total : <span id="total">0</span> €</p>
             <p id="message"></p>
+            <form id="formulaire" action="send.php" method="POST">
+                <input type="hidden" name="quantite" id="quantiteInput" value="10">
+                <input type="hidden" name="total" id="totalInput" value="5">
+                <button type="submit">Commander</button>
+            </form>
         </section>
     </main>
 </body>
