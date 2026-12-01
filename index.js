@@ -3,41 +3,40 @@
 const PRIX_GOURDE = 12;
 let quantite = 0;
 
-const buttonMinus = document.querySelector("#moins");
-const buttonPlus = document.querySelector("#plus");
-const variableQuantity = document.querySelector("#quantite");
-const variableTotal = document.querySelector("#total");
-const variableMessage = document.querySelector("#message");
+const boutonMoins = document.querySelector("#moins");
+const boutonPlus = document.querySelector("#plus");
+const affichageQuantite = document.querySelector("#quantite");
+const affichageTotal = document.querySelector("#total");
+const messageOffre = document.querySelector("#message");
+const champQuantite = document.querySelector("#quantiteInput");
+const champTotal = document.querySelector("#totalInput");
 
-buttonPlus.addEventListener('click', () => {
+function updateQuantity() {
+    const montantTotal = quantite * PRIX_GOURDE;
 
-    if(quantite < 10) {
-        quantite = quantite + 1
-        variableQuantity.textContent = quantite;
-        variableTotal.textContent = quantite * PRIX_GOURDE
-        variableMessage.classList.toggle("offre", quantite >= 5)
-        if(quantite >= 5) {
-            variableMessage.textContent = "Pack famille : livraison offerte !";
-        } else {
-            variableMessage.textContent = "";
-        }
+    affichageQuantite.textContent = quantite;
+    affichageTotal.textContent = montantTotal;
+    champQuantite.value = quantite;
+    champTotal.value = montantTotal;
+    messageOffre.classList.toggle("offre", quantite >= 5);
+    messageOffre.textContent = quantite >= 5
+        ? "Pack famille : livraison offerte !"
+        : "";
+}
+
+updateQuantity();
+
+boutonPlus.addEventListener('click', () => {
+    if (quantite < 10) {
+        quantite += 1;
+        updateQuantity();
     }
+});
 
-})
-
-buttonMinus.addEventListener('click', () => {
-
-    if(quantite > 0) {
-        quantite = quantite - 1
-        variableQuantity.textContent = quantite;
-        variableTotal.textContent = quantite * PRIX_GOURDE
-        variableMessage.classList.toggle("offre", quantite >= 5)
-        if(quantite >= 5) {
-            variableMessage.textContent = "Pack famille : livraison offerte !";
-        } else {
-            variableMessage.textContent = "";
-        }
+boutonMoins.addEventListener('click', () => {
+    if (quantite > 0) {
+        quantite -= 1;
+        updateQuantity();
     }
-
-})
+});
 // Écris ton code ci-dessous
