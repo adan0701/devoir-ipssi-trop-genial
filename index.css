@@ -1,0 +1,78 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f1e8;
+    color: #263d35;
+    line-height: 1.5;
+}
+
+header {
+    background-color: #1f3a2f;
+    padding: 16px 24px;
+}
+
+.logo {
+    margin: 0;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+}
+
+.carte {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.compteur {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+.compteur button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: #a34f17;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#quantite {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Classe à utiliser (étape 5 bonus) pour mettre en valeur le message */
+.offre {
+    color: #2d7a4f;
+}
+
+#message {
+    min-height: 24px;
+    font-weight: bold;
+}
